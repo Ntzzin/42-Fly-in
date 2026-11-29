@@ -76,7 +76,6 @@ class Hub:
 
     @classmethod
     def from_str(cls, line: str) -> Hub:
-        line = line.split("#", 1)[0].strip()
         match = cls._LINE_RE.match(line)
         if match is None:
             raise ParsingError("expected '<name> <x> <y> [metadata]'")
