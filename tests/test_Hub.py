@@ -1,14 +1,4 @@
-from . import pytest, AbstractContextManager, nullcontext, Any, ParsingError
-from fly_in import Hub
-
-
-def precisely_equals(a: Hub, b: Hub) -> bool:
-    return (a.name == b.name
-            and a.zone == b.zone
-            and a.x == b.x
-            and a.y == b.y
-            and a.max_drones == b.max_drones
-            and a.expected_load == b.expected_load)
+from . import (pytest, AbstractContextManager, nullcontext, Any, ParsingError, Hub, hubs_precisely_equals)
 
 @pytest.mark.parametrize(
     "line",
