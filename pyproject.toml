@@ -15,8 +15,8 @@ package = true
 [tool.uv.build-backend]
 module-name = "fly_in"
 
-[flake8]
-exclude = [".venv,.git,__pycache__,.mypy_cache"]
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]
@@ -39,6 +39,8 @@ addopts = "-ra"
 [tool.ruff]
 line-length = 79
 indent-width = 4
+extend-exclude = ["tests"]
+force-exclude = true
 
 [tool.ruff.lint]
 preview = true

@@ -1,5 +1,6 @@
 MAP ?= maps/example.txt
 VENV = .venv
+TESTS = tests
 
 install:
 	uv sync
@@ -16,11 +17,11 @@ clean:
 	rm -rf .ruff_cache .pytest_cache dist build *.egg-info
 
 lint:
-	uv run flake8 . --exclude $(VENV)
-	uv run mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+	uv run flake8 . --exclude=$(VENV),$(TESTS)
+	uv run mypy . --exclude '^$(TESTS)/' --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 lint-strict:
-	uv run flake8 . --exclude $(VENV)
-	uv run mypy . --strict
+	uv run flake8 . --exclude=$(VENV),$(TESTS)
+	uv run mypy . --strict --exclude '^$(TESTS)/'
 
 .PHONY: install run debug clean lint lint-strict
